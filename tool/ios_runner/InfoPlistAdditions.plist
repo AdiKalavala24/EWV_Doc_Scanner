@@ -1,0 +1,14 @@
+<!--
+    Merge these keys into ios/Runner/Info.plist (inside the top-level <dict>).
+    The setup.sh script does this automatically with PlistBuddy.
+-->
+<key>NSPhotoLibraryUsageDescription</key>
+<string>Pick a document image or PDF to scan.</string>
+<key>NSCameraUsageDescription</key>
+<string>Capture a document to scan with on-device OCR.</string>
+<key>NSDocumentsFolderUsageDescription</key>
+<string>Read documents to scan.</string>
+<key>UIFileSharingEnabled</key>
+<true/>
+<key>LSSupportsOpeningDocumentsInPlace</key>
+<true/>

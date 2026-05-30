@@ -20,6 +20,29 @@ class DocAnalyzer {
         textRequest.recognitionLevel = .accurate
     }
 
+    func processPDF(at fileURL: URL) {
+
+        guard let document = PDFDocument(url: fileURL) else {
+
+            print("Failed to load PDF.")
+            return
+        }
+
+        for pageIndex in 0..<document.pageCount {
+
+            guard let page = document.page(at: pageIndex) else { continue }
+
+            let pageSize = page.bounds(for: .mediaBox).size
+            let uiImage = page.thumbnail(of: pageSize, for: .mediaBox)
+
+            guard let cgImage = uiImage.cgImage else { continue }
+
+            setupVision(image: cgImage)
+
+        }
+
+    }
+
     private func setupVision(image: CGImage) {
         let imageRequestHandler = VNImageRequestHandler(cgImage: image, options: [:])
 
@@ -38,9 +61,14 @@ class DocAnalyzer {
             return
         }
 
-        guard let observations = request.results as? [VNRecognizedTextObservation] else {
+        guard let observations = request.results as? [VNRecognizedTextObservation] else { return }
 
-            return
+        for observation in observations {
+
+            if let topCandidate = observation.topCandidates(1).first {
+
+                print(topCandidate.string)
+            }
         }
 
     }
