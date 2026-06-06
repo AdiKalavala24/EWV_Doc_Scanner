@@ -45,18 +45,21 @@ final class DocAnalyzer {
     }
 
     private func rasterizePDF(at fileURL: URL) throws -> [CGImage] {
-        guard let document = PDFDocument(url: fileURL) else {
-            throw AnalyzerError.unreadableFile(fileURL.lastPathComponent)
-        }
-        var images: [CGImage] = []
-        for index in 0..<document.pageCount {
-            guard let page = document.page(at: index) else { continue }
-            let size = page.bounds(for: .mediaBox).size
-            let thumb = page.thumbnail(of: size, for: .mediaBox)
-            if let cg = thumb.cgImage { images.append(cg) }
-        }
-        return images
+    guard let document = PDFDocument(url: fileURL) else {
+        throw AnalyzerError.unreadableFile(fileURL.lastPathComponent)
     }
+    let scale: CGFloat = 3
+    var images: [CGImage] = []
+    for index in 0..<document.pageCount {
+        guard let page = document.page(at: index) else { continue }
+        let pointSize = page.bounds(for: .mediaBox).size
+        let pixelSize = CGSize(width: pointSize.width * scale,
+                               height: pointSize.height * scale)
+        let thumb = page.thumbnail(of: pixelSize, for: .mediaBox)
+        if let cg = thumb.cgImage { images.append(cg) }
+    }
+    return images
+}
 
     // MARK: - Vision
 
