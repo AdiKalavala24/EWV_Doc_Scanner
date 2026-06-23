@@ -74,7 +74,8 @@ final class DocAnalyzer {
             }
         }
         request.recognitionLevel = .accurate
-        request.usesLanguageCorrection = true
+        request.usesLanguageCorrection = false
+        request.recognitionLanguages = ["en-US"]
 
         let handler = VNImageRequestHandler(cgImage: image, options: [:])
         try handler.perform([request])
